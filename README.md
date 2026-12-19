@@ -47,18 +47,19 @@ First 25 frames (5 s) of each clip are used. Full details: [`docs/AI-UGC_IEEE_Pa
 | ST-GCN | 705 face-visible | 0.824 | n/a |
 | Fusion | 705 face-visible | 0.907 | 0.830 |
 
-**Locked test set (90 clips), reported as it came out:**
+**Locked test set (58 face-visible clips: 17 real, 41 AI), as in the paper:**
 
-| Model | AUC | Accuracy | Balanced acc. |
-|---|---|---|---|
-| Main model (`xgb_main`, threshold 0.50) | 0.956 | 0.644 | 0.672 |
-| Variant B, no detection-rate features (`xgb_final_v2`, threshold 0.90) | 0.959 | 0.833 | 0.839 |
+| Model | AUC |
+|---|---|
+| XGBoost | 0.934 (95% interval 0.858 to 0.987) |
+| ST-GCN | 0.859 |
+| Fusion | 0.928 |
 
-- The main model ranks clips well (AUC 0.956) but at threshold 0.50 it calls most real vertical clips AI (31 of 49 real clips wrong; only 1 AI clip missed).
-- Variant B was chosen by cross-validation, but it was evaluated on a locked set that had **already been used once**. Treat its numbers as a second look, not a clean test. It is kept as experimental.
-- Full logs: `docs/results/report_v1.txt`, `docs/results/report_v2.txt`.
+At the cross-validated threshold, fusion finds 38 of 41 AI clips but only 9 of 17 real clips (balanced accuracy 0.728). XGBoost had been scored on this set earlier, so treat it as a sanity check with wide intervals, not a clean estimate. On this set fusion was not better than XGBoost.
 
-**Sub-score CV AUCs:** Face 0.751, Eye 0.634 (hidden in the app), Gesture 0.683, Body 0.788, Camera and background 0.809.
+*Extra note:* all 90 locked clips were also scored by the saved models. The main model reached AUC 0.956 but only 0.672 balanced accuracy at threshold 0.50, and an experimental variant without detection-rate features (`models/xgboost/experimental/`) reached 0.839 on a second look at the same set. See `docs/results/report_v1.txt` and `report_v2.txt`. These are not in the paper.
+
+**Sub-score cross-validated AUCs (paper, Table IV):** Face 0.758, Eye 0.620 (hidden in the app), Gesture 0.678, Body 0.770, Camera and background 0.776. Gesture uses the ST-GCN; the others use XGBoost. `docs/results/sub_scores_cv.csv` holds a slightly different later run (Face 0.751, Eye 0.634, Gesture 0.683, Body 0.788, Camera and background 0.809).
 
 ### Limitations you should know about
 
