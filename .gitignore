@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# data and large artifacts
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+frames_full/
+features_full/landmarks*/
+stgcn_inputs.npz
+app_data/
+models/mediapipe/
+*.task

@@ -1,0 +1,49 @@
+{
+  "features": [
+    "face_detection_rate",
+    "pose_detection_rate",
+    "eye_openness_mean",
+    "eye_openness_std",
+    "blink_rate",
+    "mouth_open_mean",
+    "mouth_open_std",
+    "head_yaw_mean",
+    "head_yaw_std",
+    "shoulder_diff_mean",
+    "shoulder_diff_std",
+    "wrist_l_motion",
+    "wrist_r_motion",
+    "has_face_data",
+    "motion_jerk",
+    "frozen_frame_ratio",
+    "head_pitch_std",
+    "smile_intensity",
+    "optical_flow_mag",
+    "torso_lean_angle",
+    "flow_camera",
+    "flow_person_resid",
+    "flow_bg_resid",
+    "face_nonrigid_motion",
+    "face_brightness_flicker",
+    "bg_brightness_flicker"
+  ],
+  "threshold": 0.5000000000000001,
+  "config": {
+    "d": 6,
+    "lr": 0.05,
+    "n": 300,
+    "mcw": 1
+  },
+  "variant": "balanced",
+  "motion_feature": "optical_flow_mag",
+  "motion_edges": [
+    0.019604913463505607,
+    0.044439922125699596,
+    0.08740392673294986
+  ],
+  "train_clips": 2236,
+  "locked_test_clips": 90,
+  "created": "2026-11-04T14:16:21",
+  "cv_auc": 0.8882633857363406,
+  "test_auc": 0.9561971129915381
+}

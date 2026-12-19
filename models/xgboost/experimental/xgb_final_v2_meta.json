@@ -1,0 +1,46 @@
+{
+  "features": [
+    "eye_openness_mean",
+    "eye_openness_std",
+    "blink_rate",
+    "mouth_open_mean",
+    "mouth_open_std",
+    "head_yaw_mean",
+    "head_yaw_std",
+    "shoulder_diff_mean",
+    "shoulder_diff_std",
+    "wrist_l_motion",
+    "wrist_r_motion",
+    "motion_jerk",
+    "frozen_frame_ratio",
+    "head_pitch_std",
+    "smile_intensity",
+    "optical_flow_mag",
+    "torso_lean_angle",
+    "flow_camera",
+    "flow_person_resid",
+    "flow_bg_resid",
+    "face_nonrigid_motion",
+    "face_brightness_flicker",
+    "bg_brightness_flicker"
+  ],
+  "threshold": 0.8,
+  "config": {
+    "d": 6,
+    "lr": 0.05,
+    "n": 300,
+    "mcw": 1
+  },
+  "variant": "B no detection-rate features",
+  "weights": "motion",
+  "motion_edges": [
+    0.019604913463505607,
+    0.044439922125699596,
+    0.08740392673294986
+  ],
+  "cv_group_balanced_acc": 0.8173637267460957,
+  "test_auc_second_look": 0.9591836734693877,
+  "note": "chosen by cross-validation only; the locked test set had already been looked at once for model A",
+  "threshold_group_balanced_optimum": 0.9000000000000002,
+  "note_threshold": "0.80 chosen from the cross-validation table because it maximizes the worst group; 0.90 was the group-balanced-accuracy optimum"
+}
