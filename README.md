@@ -10,7 +10,7 @@ Industry project sponsored by **Website Vikreta** (mentor: Shubham Gujarathi), b
 
 For one video (2 s or longer, a person visible) it returns:
 
-- **Overall Realism Score** (0 to 100, calibrated; 100 = typical of real clips) and a verdict: real / AI / uncertain
+- **Overall Realism Score** (0 to 10, calibrated; 100 = typical of real clips) and a verdict: real / AI / uncertain
 - **Five sub-scores:** Face, Eye, Gesture, Body, Camera/background (weak ones are hidden)
 - **Defect explanation:** *what* is wrong (TreeSHAP on XGBoost) and *where* (occlusion over ST-GCN joint groups)
 - **Timeline:** score for sliding 5-second windows
