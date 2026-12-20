@@ -94,7 +94,7 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 ```
 
-Download the two MediaPipe model files into `models/mediapipe/` (from the official MediaPipe model pages by Google):
+Download the two MediaPipe model files into `$UGC_BASE/models/` (the pipeline downloads them automatically when run as a script; they come from the official MediaPipe model pages by Google):
 
 - Face Landmarker: `face_landmarker.task`
 - Pose Landmarker (lite): `pose_landmarker_lite.task`
